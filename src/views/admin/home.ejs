@@ -1,47 +1,91 @@
 <%- include('../layout/header.ejs') %>
 
-<h1>Welcome to home page</h1>
-
-<form action="/admin/userdetail" method="POST">
-    <input type="email" name="email" placeholder="Enter name to search" required>
-    <input type="submit" value="Show userdata">
-  </form>
-
-
-
+<style>
+  body { font-family: Arial, sans-serif; background-color: #f9f9f9; color: #333; }
+  .admin-container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+  .admin-header { margin-bottom: 30px; }
+  .admin-header h1 { font-size: 28px; margin: 0 0 10px 0; font-weight: 600; }
+  .subtitle { color: #666; margin: 0; font-size: 14px; }
   
-<br>
-<br>
-<table border="1">
-  <thead>
-      <tr>
-          <th>Email</th>
-          <th>password</th>
-          <th>Action</th>
-          <!-- Removed Password column for security -->
-      </tr>
-  </thead>
-  <tbody>
-      <% if (users.length > 0) { %>
-          <% for (let i = 0; i < users.length; i++) { %>
-              <tr>
-                  <td><%= users[i].email %></td>
-                  <td><%= users[i].password %></td>
-                  <td><a href="/admin/edituser?id=<%= users[i]._id %>">Edit</a>
-                  <a href="/admin/deletuser?id=<%= users[i]._id %>">delet</a>
-                
-                </td>
-                  <!-- Password is not displayed for security -->
-              </tr>
-          <% } %>
-      <% } else { %>
+  .admin-actions { margin-bottom: 30px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .search-form { display: flex; gap: 10px; flex: 1; min-width: 300px; }
+  .search-input { flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 3px; font-size: 14px; }
+  .search-input:focus { outline: none; border-color: #333; }
+  
+  .btn { padding: 10px 20px; border: none; border-radius: 3px; font-size: 14px; font-weight: 500; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-primary { background-color: #333; color: white; }
+  .btn-primary:hover { background-color: #555; }
+  .btn-success { background-color: #4CAF50; color: white; }
+  .btn-success:hover { background-color: #45a049; }
+  
+  .table-container { background: white; border-radius: 3px; padding: 20px; margin-bottom: 20px; }
+  .table-container h2 { margin-top: 0; font-size: 18px; margin-bottom: 15px; }
+  .user-table { width: 100%; border-collapse: collapse; }
+  .user-table th { background-color: #f0f0f0; padding: 12px; text-align: left; font-weight: 600; border-bottom: 2px solid #ddd; font-size: 13px; }
+  .user-table td { padding: 12px; border-bottom: 1px solid #ddd; font-size: 14px; }
+  .user-table tr:hover { background-color: #f5f5f5; }
+  
+  .action-cell { display: flex; gap: 8px; }
+  .btn-action { padding: 6px 12px; border: 1px solid #ddd; border-radius: 3px; font-size: 12px; text-decoration: none; cursor: pointer; background: white; }
+  .btn-edit { border-color: #333; color: #333; }
+  .btn-edit:hover { background-color: #f0f0f0; }
+  .btn-delete { border-color: #d32f2f; color: #d32f2f; }
+  .btn-delete:hover { background-color: #ffebee; }
+  
+  .empty-state { text-align: center; padding: 40px; color: #999; }
+  
+  @media (max-width: 768px) {
+    .admin-actions { flex-direction: column; }
+    .search-form { flex-direction: column; }
+    .action-cell { flex-direction: column; }
+    .btn-action { width: 100%; }
+  }
+</style>
+
+<div class="admin-container">
+  <div class="admin-header">
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">Manage users</p>
+  </div>
+
+  <div class="admin-actions">
+    <form class="search-form" action="/admin/userdetail" method="POST">
+      <input class="search-input" type="email" name="email" placeholder="Search by email" required>
+      <button class="btn btn-primary" type="submit">Search</button>
+    </form>
+    <a href="/admin/newuser" class="btn btn-success">Add New User</a>
+  </div>
+
+  <div class="table-container">
+    <h2>Users</h2>
+    <% if (users.length > 0) { %>
+      <table class="user-table">
+        <thead>
           <tr>
-              <td colspan="2">No users found.</td>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Actions</th>
           </tr>
-      <% } %>
-  </tbody>
-</table>
-<br>
-<a href="/admin/newuser">Add new user</a>
+        </thead>
+        <tbody>
+          <% for (let i = 0; i < users.length; i++) { %>
+            <tr>
+              <td><%= users[i].email %></td>
+              <td>Active</td>
+              <td class="action-cell">
+                <a href="/admin/edituser?id=<%= users[i]._id %>" class="btn-action btn-edit">Edit</a>
+                <a href="/admin/deletuser?id=<%= users[i]._id %>" class="btn-action btn-delete" onclick="return confirm('Delete this user?')">Delete</a>
+              </td>
+            </tr>
+          <% } %>
+        </tbody>
+      </table>
+    <% } else { %>
+      <div class="empty-state">
+        <p>No users found</p>
+      </div>
+    <% } %>
+  </div>
+</div>
 
 <%- include('../layout/footer.ejs') %>

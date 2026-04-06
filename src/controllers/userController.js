@@ -81,7 +81,7 @@ const verifyLogin = async (req, res) => {
 const loadHome=(req,res)=>
 {
   try{
-        res.render('user/home')
+        res.render('user/home', { userEmail: req.session.user })
   }
   catch{
      console.log(error.message)
