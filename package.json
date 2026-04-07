@@ -7,17 +7,26 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "nodemon ./src/index.js"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ayishathesni/week-6.git"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ayishathesni/week-6/issues"
+  },
+  "homepage": "https://github.com/ayishathesni/week-6#readme",
   "dependencies": {
-    "dotenv": "^16.4.7",
-    "ejs": "^3.1.10",
-    "express": "^4.21.2",
-    "express-session": "^1.18.1",
-    "mongoose": "^8.8.4",
+    "dotenv": "^17.4.1",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "mongoose": "^9.4.1",
     "nocache": "^4.0.0",
-    "nodemon": "^3.1.7",
+    "nodemon": "^3.1.14",
     "simple-encryptor": "^4.0.0"
   }
 }

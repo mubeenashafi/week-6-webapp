@@ -20,9 +20,10 @@ router.get('/deletuser',controller.deleteUser)
 router.post('/userdetail',controller.showUser)
 
 
-router.get('*',function(req,res){
-  res.redirect('/admin')
-})
+router.use((req, res) => {
+  res.redirect('/admin');
+});
+
 
 
 module.exports=router

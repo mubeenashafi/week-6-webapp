@@ -17,6 +17,10 @@ const verifylogin = async (req, res) => {
    const {email,password} = req.body;
     const userData = await User.findOne({ email });
 
+    if(!userData){
+      return res.render("admin/login",{message:"Email is not registered"})
+    }
+
     if(userData.isAdmin){
       const passwordMatch = await passwordCompare(userData.password,password)
 
@@ -26,7 +30,7 @@ const verifylogin = async (req, res) => {
       req.session.adminId = userData._id
       return res.redirect("/admin/home")
     }else{
-      return res.render("admin/login",{message:"Cannot access admin router"})
+      return res.render("admin/login",{message:"Cannot access admin router - user is not an admin"})
     }
 
   }catch (error) {
